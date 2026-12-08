@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رويال أوتو - الصواج الملكي | Royal Auto</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #070d0a;
+            --card-bg: #0f1914;
+            --emerald-primary: #10b981;
+            --emerald-light: #6ee7b7;
+            --emerald-dark: #047857;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1ebe57;
+            --maps-blue: #1a73e8;
+            --maps-hover: #1557b0;
+            --fb-gray: #232d28;
+            --fb-hover: #2f3d36;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(4, 120, 87, 0.14), transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--card-bg);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 24px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(16, 185, 129, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--emerald-dark), var(--emerald-light), var(--emerald-dark));
+        }
+
+        .logo-badge {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #13221b, #09110d);
+            border: 2px solid var(--emerald-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+        }
+
+        .brand-en {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: var(--emerald-primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(to left, var(--emerald-light), var(--emerald-primary), var(--emerald-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--emerald-light);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .about-box {
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-bottom: 28px;
+            text-align: right;
+        }
+
+        .about-text {
+            color: #e5e7eb;
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-item {
+            background: rgba(7, 13, 10, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .feature-title {
+            color: var(--emerald-light);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+        }
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+        }
+
+        .btn-maps {
+            background-color: var(--maps-blue);
+        }
+        .btn-maps:hover {
+            background-color: var(--maps-hover);
+            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-facebook {
+            background-color: var(--fb-gray);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .btn-facebook:hover {
+            background-color: var(--fb-hover);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 440px) {
+            .container {
+                padding: 30px 18px;
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 16px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="logo-badge" aria-hidden="true">👑</div>
+        
+        <span class="brand-en">ROYAL AUTO</span>
+        <h1>رويال أوتو - الصواج الملكي</h1>
+        <div class="location-tag">حلب - المنطقة الصناعية بالراموسة</div>
+        
+        <section class="about-box">
+            <p class="about-text">
+                نجمع في <strong>رويال أوتو</strong> بين الخبرة الهندسية الطويلة وأحدث أجهزة الفحص والصيانة، لنضمن لسيارتك أداءً مثالياً وأماناً تاماً على الطريق.
+            </p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-title">🛠️ احترافية ودقة عالية</span>
+                    <span class="feature-desc">كادر فني متخصص وتشخيص دقيق للأعطال بأحدث التقنيات.</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-title">💎 أسعار منافسة ومدروسة</span>
+                    <span class="feature-desc">أفضل جودة صيانة وقطع غيار بأسعار تناسب الجميع وشفافية تامة.</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="buttons-group">
+            <a href="https://wa.me/963995728682" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                💬 تواصل معنا واتساب: 0995728682
+            </a>
+
+            <a href="https://maps.app.goo.gl/tq8wHoukj2SqVFgZ7" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+                📍 موقعنا في الراموسة (خرائط جوجل)
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61597171508503" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
+                🔵 صفحتنا على فيسبوك
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2026 رويال أوتو - الصواج الملكي. جميع الحقوق محفوظة.
+        </footer>
+    </main>
+
+</body>
+</html>
