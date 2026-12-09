@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <script async src="https://googletagmanager.com"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رويال أوتو - الصواج الملكي | Royal Auto</title>
@@ -26,6 +19,8 @@
             --text-muted: #9ca3af;
             --whatsapp-green: #25D366;
             --whatsapp-hover: #1ebe57;
+            --call-emerald: #059669;
+            --call-hover: #047857;
             --maps-blue: #1a73e8;
             --maps-hover: #1557b0;
             --fb-gray: #232d28;
@@ -206,6 +201,14 @@
             box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
         }
 
+        .btn-call {
+            background-color: var(--call-emerald);
+        }
+        .btn-call:hover {
+            background-color: var(--call-hover);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
         .btn-maps {
             background-color: var(--maps-blue);
         }
@@ -274,15 +277,19 @@
         </section>
 
         <div class="buttons-group">
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <a href="https://wa.me/963995728682" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
                 💬 تواصل معنا واتساب: 0995728682
             </a>
 
-            <a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+            <a href="tel:+963995728682" class="btn btn-call">
+                📞 اتصال مباشر: 0995728682
+            </a>
+
+            <a href="https://maps.app.goo.gl/tq8wHoukj2SqVFgZ7" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
                 📍 موقعنا في الراموسة (خرائط جوجل)
             </a>
 
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
+            <a href="https://www.facebook.com/profile.php?id=61597171508503" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
                 🔵 صفحتنا على فيسبوك
             </a>
         </div>
